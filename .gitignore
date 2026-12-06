@@ -1,0 +1,7 @@
+*.aux
+/paper/*.log
+*.out
+*.toc
+__pycache__/
+*.pyc
+.lake/

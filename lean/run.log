@@ -1,0 +1,6 @@
+version.log 0 0.06
+FEILemmas_Verified.compile.log 0 4.73
+FEILemmas_Verified.kernel.log 0 5.75
+FEI_69103_Certified_And_Counterexamples.compile.log 0 34.02
+FEI_69103_Certified_And_Counterexamples.kernel.log 0 25.0
+PASS: 57 theorems, zero proof holes, both kernel replays

@@ -1,0 +1,20 @@
+Command: lean -j1 -M4096 -DwarningAsError=true -o lean/FEILemmas_Verified.olean lean/FEILemmas_Verified.lean
+'_private.FEILemmas_Verified.0.FEI.upd_eq_self' depends on axioms: [propext, Quot.sound]
+'FEI.pivotal_is_antichain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEI.logConcave_conv_step' depends on axioms: [propext, Quot.sound]
+'FEI.nmp_product_step_case_beta_ge_alpha' depends on axioms: [propext, Quot.sound]
+'FEI.bessel_poly_cert_int' depends on axioms: [propext, Quot.sound]
+'FEI.centered_multi_bound' depends on axioms: [propext, Quot.sound]
+'_private.FEILemmas_Verified.0.FEI.foldl_add_shift' depends on axioms: [propext, Quot.sound]
+'_private.FEILemmas_Verified.0.FEI.foldl_ge_single' depends on axioms: [propext, Quot.sound]
+'_private.FEILemmas_Verified.0.FEI.foldl_ge_four_of_two_witnesses' depends on axioms: [propext, Quot.sound]
+'_private.FEILemmas_Verified.0.FEI.foldl_add_distrib' depends on axioms: [propext, Quot.sound]
+'FEI.xor_four_coord_ge_two' depends on axioms: [propext]
+'FEI.four_distinct_have_two_active_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEI.granularity_one_support_sum_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEI.two_m_central_binom_ge_pow4' depends on axioms: [propext, Quot.sound]
+'FEI.ternary_energy_domination' does not depend on any axioms
+'FEI.variance_scaling_upper_branch' depends on axioms: [propext, Quot.sound]
+'FEI.variance_scaling_lower_branch' depends on axioms: [propext, Quot.sound]
+
+Exit: 0

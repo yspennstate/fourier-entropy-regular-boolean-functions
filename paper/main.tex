@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{4em}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\wh}{\widehat}
+\newcommand{\I}{I}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\title{Fourier entropy of regular Boolean functions and their Boolean combinations}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every regular Boolean function, a class that contains all linear threshold functions, satisfies $\mathcal H(f)\le6.9103\,D(f)$, where $\mathcal H(f)$ is the Fourier entropy and $D(f)=\sum_i\min\{\Inf_i(f),1-\Inf_i(f)\}$. This improves the author's earlier constant, which lies just below $8.937$, for the same class. The main new ingredient is a bound on the harmonic cost of a pivotal antichain that is sharp in even dimension. For balanced regular functions the constant improves to $4.9103$ relative to the total influence, and relative to $D(f)$ when every influence is at most $1/2$. For Boolean combinations of $m$ regular functions the constants become $8.9083+\tfrac{17}{5}\log_2m$ relative to the total influence and $9.0782+\tfrac{22}{5}\log_2m$ relative to $D(f)$, in place of $11.238$ and $11.460$. We also prove the sharp inequality $W\log_2(1/W)\le2J(f)$ for unate functions, where $W$ is the Fourier weight above level one.
+
+\medskip\noindent\textbf{Keywords:} Fourier entropy-influence conjecture, linear threshold functions, regular Boolean functions, total influence.
+
+\noindent\textbf{Mathematics Subject Classification (2020):} 06E30, 42C10, 94A17.
+\end{abstract}
+\section{Introduction}
+For $f:\{-1,1\}^n\to\{-1,1\}$ let $\mathcal H(f)$ be the Shannon entropy of the spectral distribution $S\mapsto\widehat f(S)^2$ and $I(f)$ the total influence. Friedgut and Kalai~\cite{FK} conjectured that $\mathcal H(f)\le C\,I(f)$ for an absolute constant $C$. The conjecture is open. Among the general results, Chakraborty, Kulkarni, Lokam and Saurabh~\cite{CKLS} bounded $\mathcal H(f)$ by complexity measures of $f$, Arunachalam, Chakraborty, Kouck\'y, Saurabh and de Wolf~\cite{ACKSdW} proved $\mathcal H(f)\le2\,\mathrm{aUC}^{\oplus}(f)$, where $\mathrm{aUC}^{\oplus}$ is the average unambiguous parity-certificate complexity, Paraashar and Saurabh~\cite{PS} bounded $\mathcal H(f)$ by the logarithm of the approximate spectral norm and hence by the bounded-error randomized parity-query complexity, Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS} proved a weaker form of the conjecture, and Han~\cite{Han} proved $\mathcal H(f)=O\bigl(I(f)+\sum_k\Inf_k(f)\log(1/\Inf_k(f))\bigr)$. A bound of the same form, $\mathcal H(f)\le\sum_k h(\Inf_k(f))$ with $h$ the binary entropy, appears in Keller, Mossel and Schlank~\cite[Claim~4.1]{KMS}, who also extended the conjecture to biased product measures.
+
+The conjecture is known for several classes. O'Donnell, Wright and Zhou~\cite{OWZ} proved it for symmetric functions and read-once decision trees. O'Donnell and Tan~\cite{OT} introduced a product-measure strengthening that is preserved under disjoint composition and obtained the conjecture for read-once formulas over any fixed finite basis of gates. Wan, Wright and Wu~\cite{WWW} proved $\mathcal H(f)\le9k\,I(f)$ for read-$k$ decision trees and $\mathcal H(f)\le12d\,I(f)$ for decision trees of expected depth $d$ when $I(f)\ge1$. Chakraborty, Karmalkar, Kundu, Lokam and Saurabh~\cite{CKKLS} treated random linear threshold functions, and Shalev~\cite{Shalev} functions of very small influence or very large entropy. Gonz\'alez, MacManus and Pereyra~\cite{GMP} obtained further classes from an inequality comparing the entropy of $f$ with the entropies of its two restrictions in one coordinate. For every linear threshold function, and more generally every regular function, the author proved $\mathcal H(f)\le C\,D(f)$ with a constant $C<8.937$~\cite[Theorem~A]{Shmalo}, where $D(f)=\min_UI(\chi_Uf)$, and for a Boolean combination of $m$ regular functions the bounds $(11.238+\tfrac{17}{5}\log_2m)I(f)$ and $(11.460+\tfrac{22}{5}\log_2m)D(f)$~\cite[Theorem~B]{Shmalo}.
+
+The only earlier constants for these classes are those of the author's unrefereed preprint~\cite{Shmalo}: $8.937$ in its Theorem~A, and $11.238$ and $11.460$ in its Theorem~B. We prove smaller constants in both settings. Theorem~\ref{thm:fei-main} gives $6.9103$ in place of $8.937$, and Theorem~\ref{thm:fei-B} gives $8.9083$ and $9.0782$ in place of $11.238$ and $11.460$, with the same coefficients of $\log_2m$. The method is the one of~\cite{Shmalo}: the pivotal configurations of each coordinate of a regular function form an antichain, and a spectral reference measure turns a bound on the derivative spectrum into an entropy bound through Gibbs' inequality. The change is in the cost charged to each rank. In~\cite{Shmalo} it is $1+\ln2$; Lemma~\ref{lem:fei-harmonic} computes, in even dimension $2m$, the exact maximum of the expected harmonic cost, $S(m)<2\ln2$, attained by the middle slice. The antichain noise inequality behind it (Lemma~\ref{lem:fei-noise}) rests on the weighted Lubell--Yamamoto--Meshalkin (LYM) inequality for product measures of Yehuda and Yehudayoff~\cite{YY}. The balance step uses the edge-isoperimetric inequality of Harper~\cite{Harper64} and Hart~\cite{Hart}.
+
+Theorem~\ref{thm:fei-balanced} gives the constant $4.9103$ for balanced regular functions, relative to $I(f)$, and relative to $D(f)$ when every influence is at most $1/2$. Remark~\ref{rem:fei-refute} shows that balance alone does not give the bound relative to $D(f)$ with a negative additive term. Theorem~\ref{thm:fei-other} gives the sharp coefficient $2$ in the unate small-mass inequality, attained by $\mathrm{AND}_k$ as $k\to\infty$, and the bound $2(d-1)D(f)$ for parity decision trees of depth $d$. For such trees every nonzero Fourier coefficient has absolute value at least $2^{1-d}$, so Parseval alone gives $\mathcal H(f)\le2(d-1)$, and the bound of Arunachalam et al.\ gives $\mathcal H(f)\le2d$; the content of the theorem is the factor $D(f)$, which improves these when $D(f)<1$. None of these results settles the conjecture, and $6.9103$ is not claimed to be optimal for regular functions.
+
+\section{Definitions and main results}\label{sec:defs}
+The cube $\{-1,1\}^n$ has uniform measure. Write
+\begin{equation}\label{eq:fei-def}
+ f=\sum_{S\subseteq[n]}\widehat f(S)\chi_S,\qquad
+ P_f(S)=\widehat f(S)^2,\qquad
+ \mathcal H(f)=\sum_S P_f(S)\log_2\frac1{P_f(S)}.
+\end{equation}
+All Boolean functions take values in $\{-1,1\}$; $\chi_S(x)=\prod_{i\in S}x_i$.
+Put $\alpha_i=\Inf_i(f)=\sum_{S\ni i}P_f(S)$ and
+\begin{equation}\label{eq:fei-influence}
+ I(f)=\sum_i\alpha_i,\quad
+ D(f)=\min_U I(\chi_Uf)=\sum_i\min(\alpha_i,1-\alpha_i),\quad
+ W(f)=\sum_{|S|\ge2}P_f(S).
+\end{equation}
+We use base-two entropy and natural logarithms $\ln$; $0\log(1/0)=0$.
+For unate functions define
+\begin{equation}\label{eq:fei-J}
+ J(f)=\sum_{|S|\ge2}|S|P_f(S)=\sum_i\alpha_i(1-\alpha_i).
+\end{equation}
+Indeed orienting a unate function to be increasing gives $\widehat f(\{i\})=\alpha_i$, and input sign reversals preserve the squares. The second equality is used only for unate functions.
+
+A function is unate if reversing some inputs makes it increasing. An increasing function is regular if its coordinates have a total desirability order: for $i$ preceding $j$, with the other coordinates fixed, the value at $(x_i,x_j)=(1,-1)$ is at least the value at $(-1,1)$. Thus replacing an active less desirable coordinate by a more desirable one cannot decrease $f$. A general regular function is an input reversal of one of these. Sorting the absolute weights shows that every linear threshold function is regular. Threshold ties, if present, use a fixed convention making the function monotone.
+
+\begin{theorem}[Regular entropy--influence bound]\label{thm:fei-main}
+Every regular Boolean function satisfies
+\begin{equation}\label{eq:fei-main}
+ \mathcal H(f)\le \left(2+2p+\log_2L_p\right)D(f)<6.9103D(f)
+ \quad\text{if }D(f)>0,
+ \qquad p=371/250,
+\end{equation}
+where $L_p=(\pi/(p\sin(\pi/p)))^p$. With a non-strict final inequality this includes $D=0$. The coefficient is $6.910299641903231\ldots$. Since $D(f)\le I(f)$, the same bound holds with $I(f)$ in place of $D(f)$.
+\end{theorem}
+For the same class and the same quantity $D(f)$, Theorem~A of~\cite{Shmalo} gives a constant below $8.937$.
+
+Let $U=\{i:\alpha_i>1/2\}$ and $g=\chi_Uf$.
+\begin{theorem}[Balanced functions]\label{thm:fei-balanced}
+If a regular $f$ satisfies $\mathbb Ef=0$, then
+\begin{equation}\label{eq:fei-ordinary-bal}
+ \mathcal H(f)\le(2p+\log_2L_p)I(f)+\log_2Z_p(1)<4.9103I(f).
+\end{equation}
+If moreover every influence of $f$ is at most $1/2$, then $I(f)=D(f)$, and
+\begin{equation}\label{eq:fei-cb-bound}
+ \mathcal H(f)\le(2p+\log_2L_p)D(f)+\log_2 Z_p(1)<4.9103D(f).
+\end{equation}
+Here the positive normalizer $Z_p(1)<0.720708$ is defined below. For balanced $f$ the Poincar\'e inequality gives $I(f)\ge\Var(f)=1$, so both right-hand sides are positive.
+\end{theorem}
+
+\begin{theorem}[Sharp small mass and parity trees]\label{thm:fei-other}
+Every unate function satisfies $W\log_2(1/W)\le2J(f)$, with optimal coefficient $2$. Every Boolean function computed by a parity decision tree of depth at most an integer $d\ge1$ satisfies $\mathcal H(f)\le2(d-1)D(f)$.
+\end{theorem}
+For every Boolean function the small-mass lemma used in the proof of Theorem~B of~\cite{Shmalo} gives $W\log_2(1/W)\le8J(f)$, with $J$ as in the first expression of~\eqref{eq:fei-J}. For unate functions the first assertion of Theorem~\ref{thm:fei-other} lowers the coefficient to the optimal value $2$; it is not used in the other proofs of this paper.
+
+\begin{theorem}[Boolean combinations]\label{thm:fei-B}
+Let $m\in\mathbb N$, $m\ge1$, and let $f=F(h_1,\ldots,h_m)$ be any Boolean combination of regular Boolean functions on the same cube. Then
+\begin{align}
+ \mathcal H(f)&\le\left(8.9083+\frac{17}{5}\log_2m\right)I(f),\label{eq:fei-BI}\\
+ \mathcal H(f)&\le\left(9.0782+\frac{22}{5}\log_2m\right)D(f).\label{eq:fei-BD}
+\end{align}
+For balanced $f$, $8.9083$ may be replaced by $7.0226$ in \eqref{eq:fei-BI}. No such improvement of \eqref{eq:fei-BD} is asserted.
+\end{theorem}
+
+\section{The weighted antichain noise inequality}
+
+For a coordinate $i$ put $d_if=(f|_{x_i=1}-f|_{x_i=-1})/2$. Its Fourier coefficients on the other coordinates are $\widehat{d_if}(T)=\widehat f(T\cup\{i\})$, and $\mathbb E(d_if)^2=\alpha_i$ is the probability that flipping coordinate $i$ changes the output. Thus for $\alpha_i>0$ the derivative spectral law is $\nu_i(T)=\widehat f(T\cup\{i\})^2/\alpha_i$. The derivative identity used later is $\sum_S P_f(S)\sum_{i\in S}a_i(S\setminus\{i\})=\sum_i\alpha_i\mathbb E_{\nu_i}a_i$.
+
+\begin{lemma}[Antichain noise]\label{lem:fei-noise}
+Let $d : \{-1, 1\}^N \to \{0, \pm 1\}$ satisfy $\alpha = \E[d^2] > 0$, and suppose that on every fiber outside a coordinate subset $U$ of size $M \ge 0$ (an arbitrary subset, not the set $U$ of Section~\ref{sec:defs}), the support of $d$ is an antichain in $(\{0,1\}^M, \le)$ (in a fixed orientation). Writing $\nu(T) = \wh d(T)^2 / \alpha$ and $\kappa(T) = |T \cap U|$, we have for every $\rho \in [0, 1]$:
+
+\begin{equation}\label{eq:auto-001}
+\E_\nu[\rho^\kappa] \le g_M(\rho) := \frac{2}{\pi} \int_0^{\pi/2} \bigl(\cos^2\phi + \rho^2 \sin^2\phi\bigr)^{M/2}\, d\phi, \qquad \nu(\kappa = 0) \le \beta_M := 2^{-M}\binom{M}{\lfloor M/2\rfloor}.
+\end{equation}
+
+
+\end{lemma}\begin{proof} Let $(X, Y)$ be a $\rho$-correlated uniform pair on $U$ agreeing outside $U$, and write $\mathbf 1_A$ for the indicator function of a set $A$. By Parseval and $|d| = d^2$,
+
+\begin{equation}\label{eq:auto-002}
+\alpha\,\E_\nu[\rho^\kappa] = \E[d(X)d(Y)] \le \E[|d(X)|\,|d(Y)|] = \E_z\E_{X_U}\bigl[\mathbf 1_{A_z}(X_U)\,\P(Y_U \in A_z \mid X_U, z)\bigr],
+\end{equation}
+
+where $A_z \subseteq \{0,1\}^M$ is the antichain support of $d(\cdot, z)$. Conditioning on $X_U = x$, the distribution $\mu_x$ of $Y_U$ is a product measure on $\{0,1\}^M$ with independent Bernoulli coordinates of parameters $p_j = \frac{1-\rho}{2}$ if $x_j = 0$ and $p_j = \frac{1+\rho}{2}$ if $x_j = 1$. The parameters $p_j$ need not be equal, and reflecting coordinates to equalize them would destroy the antichain. The product-measure LYM inequality of Yehuda and Yehudayoff~\cite[Theorem~2]{YY} holds for every product measure on $\{0,1\}^M$ with all $p_j(1-p_j)>0$, so for $\rho<1$ it applies to $\mu_x$; the case $\rho=1$ is treated after the proof. Hence $\mu_x(A_z) \le \max_{0 \le k \le M} \mu_x(|y| = k)$. Writing $S = \sum_{j=1}^M \operatorname{Ber}(p_j)$, Fourier inversion on $\mathbb Z$ gives
+
+\begin{equation}\label{eq:auto-003}
+\P(S = k) = \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{-ik\theta} \prod_{j=1}^M \bigl(1 - p_j + p_j e^{i\theta}\bigr)\, d\theta.
+\end{equation}
+
+For both $p_j = \frac{1-\rho}{2}$ and $p_j = \frac{1+\rho}{2}$, we have $4 p_j(1 - p_j) = 1 - \rho^2$, independent of $x$. Thus
+
+\begin{equation}\label{eq:auto-004}
+|1 - p_j + p_j e^{i\theta}| = \sqrt{1 - (1-\rho^2)\sin^2(\theta/2)} = \sqrt{\cos^2(\theta/2) + \rho^2\sin^2(\theta/2)}.
+\end{equation}
+
+Substituting $\phi = \theta/2$ yields $\mu_x(A_z) \le g_M(\rho)$ uniformly in $x$ and $z$, proving $\E_\nu[\rho^\kappa] \le g_M(\rho)$. At $\rho = 0$, Parseval on $U$ gives $\alpha\,\nu(\kappa=0) = \E_z[(\E_{X_U} d(X_U, z))^2] \le \E_z[\alpha_z^2] \le \beta_M \E_z[\alpha_z] = \beta_M \alpha$ by Sperner's theorem. \end{proof}
+
+
+For $\rho=1$ the noise inequality is $1\le g_M(1)=1$, directly. For $0\le\rho<1$, the conditional product parameters are strictly between zero and one, as required by weighted LYM. If $M=0$, $g_0=\beta_0=1$ and $\kappa=0$. Derivatives of zero mass are omitted from derivative averages. The product-measure theorem used here states $\sum_k\mu(A\cap\{|x|=k\})/\mu(|x|=k)\le1$ for an antichain and a strictly positive product measure; in particular $\mu(A)\le\max_k\mu(|x|=k)$.
+
+The pivotal support of coordinate $r$ of a regular function is an antichain in its predecessor coordinates $\{1,\ldots,r-1\}$, on every later-coordinate fiber. To see this, suppose two comparable predecessor configurations are pivotal. At the smaller configuration, setting $x_r=1$ gives $f=1$. Choose a predecessor $j$ changed from $-1$ to $1$ between the configurations. Desirability permits exchanging the positive $r$ for the more desirable $j$, still with value $1$. Increasing the remaining predecessor coordinates then makes the larger configuration with $x_r=-1$ have value $1$, contradicting pivotality. Consequently $\alpha_r\le1/2$ for $r\ge2$, by the largest uniform antichain rank bound. Thus $U\subseteq\{1\}$; multiplication by $\chi_U$ preserves these derivative supports, although it can change their signs.
+
+\section{Exact harmonic discrepancy and the reference measure}
+In this section $H_k=\sum_{j=1}^k1/j$ is a natural harmonic number, not entropy, and $c_m=4^{-m}\binom{2m}{m}$ uses half-dimension indexing.
+\begin{lemma}[Boosted harmonic bound]\label{lem:fei-harmonic}
+Under Lemma~\ref{lem:fei-noise}, put $B_M(k)=H_M-H_k+\mathbf1_{k=0}$ and
+\begin{equation}\label{eq:fei-S}
+ S(m)=1+\sum_{j=1}^m\frac{1-c_j}{2j(2j-1)}.
+\end{equation}
+For even $M=2m$, $\mathbb E_\nu B_M\le S(m)<2\ln2$, with equality in the first inequality for the middle slice. For odd $M=2m-1\ge3$, $\mathbb E_\nu B_M\le S(m)-c_m/(4m)<S(m)$. For $M=1$ the sharp upper bound is $1$.
+\end{lemma}
+\begin{proof}
+The integral identity $H_M-H_k=\int_0^1(\rho^k-\rho^M)/(1-\rho)\,d\rho$ gives $\mathbb E B_M\le H_{\rm new}(M)+\beta_M$, where $\beta_M=2^{-M}\binom M{\lfloor M/2\rfloor}$ and
+$H_{\rm new}(M)=\int_0^1(g_M(\rho)-\rho^M)/(1-\rho)\,d\rho$.
+For even $M=2m$, the beta integral yields
+\begin{equation}\label{eq:fei-evenexpand}
+ g_{2m}(\rho)=\sum_{j=0}^mc_jc_{m-j}\rho^{2j},\qquad
+ H_{\rm new}(2m)=\sum_{j=0}^mc_jc_{m-j}(H_{2m}-H_{2j}).
+\end{equation}
+For the middle slice, direct character sums give normalized spectral mass $c_jc_{m-j}$ at size $2j$, zero at odd sizes, and atom $c_m$ at zero. For an explicit calculation, if $t=|T|$, its Fourier numerator is the coefficient of $z^m$ in $(1-z)^t(1+z)^{2m-t}$. Summing its square over the $\binom{2m}t$ sets and dividing by $2^{2m}\binom{2m}m$ gives zero for odd $t$ and $c_jc_{m-j}$ for $t=2j$, by the binomial identity (or Vandermonde's convolution). This is the exact normalized spectral law of the slice and hence its exact expectation.
+
+The difference $H_{\rm new}(2m)-H_{\rm new}(2m-2)$ has three contributions. The difference of the subtracted powers gives $1/(2m-1)+1/(2m)$. The difference of the integrands is
+$-(1-\rho^2)(2/\pi)\int_0^{\pi/2}(\cos^2\phi+\rho^2\sin^2\phi)^{m-1}\sin^2\phi\,d\phi$.
+After division by $1-\rho$, its $\rho$ part integrates to $-(1-c_m)/(2m)$. Its constant part is $-1/(2m)$: expand by the binomial theorem and use
+\begin{equation}\label{eq:fei-wallis}
+ \frac2\pi\int_0^{\pi/2}\cos^{2(m-1-j)}\phi\sin^{2(j+1)}\phi\,d\phi
+ =\frac{c_{m-1-j}c_{j+1}}{\binom m{j+1}},\qquad
+ c_{j+1}=\frac{2j+1}{2j+2}c_j,
+\end{equation}
+and $\sum_{j=0}^{m-1}c_jc_{m-1-j}=1$.
+Their sum is $1/[2m(2m-1)]+c_m/(2m)$. Adding the atom difference $c_m-c_{m-1}=-c_m/(2m-1)$ gives exactly
+$S(m)-S(m-1)=(1-c_m)/[2m(2m-1)]>0$.
+The central-binomial generating function $(1-z)^{-1/2}$, integrated termwise, gives
+$\sum_{j\ge1}c_j/(2j)=\ln2$ and $\sum_{j\ge1}c_j/(2j-1)=1$.
+Together with $\sum_{j\ge1}1/[2j(2j-1)]=\ln2$, these show $S(m)\uparrow2\ln2$.
+
+For odd $M=2m-1$, AM--GM gives $g_{2m-1}\le(g_{2m-2}+g_{2m})/2$.
+The difference between the corresponding subtracted powers integrates to $1/[4m(2m-1)]$.
+Since $\beta_{2m-1}=c_m$ and
+$c_m=(c_{m-1}+c_m)/2-c_m/[2(2m-1)]$, substitution of the even increment gives
+\begin{equation}\label{eq:fei-oddcalc}
+ H_{\rm new}(2m-1)+c_m
+ \le\tfrac12S(m-1)+\tfrac12S(m)+\frac{1-2mc_m}{4m(2m-1)}
+ =S(m)-\frac{c_m}{4m}.
+\end{equation}
+For $M=1$, $B_1(k)=2\mathbf1_{k=0}$ and $\nu(k=0)\le1/2$, yielding $1$ directly.
+\end{proof}
+
+The even-dimensional bound is attained by the middle slice. The odd-dimensional formula is an upper bound; it is not asserted to be sharp in every odd dimension. For example at $M=3$ the exact optimum is $29/24$, smaller than the displayed odd upper bound. The predecessor set is always $\{1,\ldots,r-1\}$; it must not be confused with the centering mask $U$.
+
+Write $\mu_1=0$, $\mu_2=1$, $\mu_{2m+1}=S(m)$ for $m\ge1$ and $\mu_{2m}=S(m)-c_m/(4m)$ for $m\ge2$. Put $\delta_r=2\ln2-\mu_r$, and define
+\begin{align}
+ C_1(T)&=2\ln2,\label{eq:fei-B1}\\
+ C_r(T)&=H_{r-1}-H_{|T\cap[r-1]|}+\mathbf1_{T\cap[r-1]=\varnothing}+\delta_r\quad(r\ge2),\label{eq:fei-Br}\\
+ w_1&=e^{-2p\ln2},\qquad w_r=e^{-p(H_{r-1}+1+\delta_r)}\quad(r\ge2).\label{eq:fei-w}
+\end{align}
+The normalized squared Fourier law $\nu_r$ of a nonzero derivative of $g=\chi_Uf$ satisfies $\mathbb E_{\nu_r}C_r\le2\ln2$. At rank one the cost is constant; no antichain hypothesis is required.
+
+For any nonempty $S=\{i_1<\cdots<i_k\}$,
+\begin{equation}\label{eq:fei-weight-identity}
+ -\ln\prod_{j=1}^kw_{i_j}-p(kH_k-1)
+ =p\sum_{j=1}^kC_{i_j}(S\setminus\{i_j\}).
+\end{equation}
+Indeed $|(S\setminus\{i_j\})\cap[i_j-1]|=j-1$. If $i_1>1$ the first term supplies the unique zero-rank boost; if $i_1=1$ its exceptional constant cost supplies the same term. Finally $\sum_{j=2}^k(H_{j-1}+1)=kH_k-1$.
+
+Let $e_k(w)$ be the elementary symmetric coefficient in $\prod_{r\ge1}(1+w_rz)$ and define
+\begin{equation}\label{eq:fei-Z}
+ a_k=\frac{e^{p(kH_k-1)}}{L_p^k}e_k(w),\qquad
+ Q(S)=\frac{e^{p(|S|H_{|S|}-1)}}{L_p^{|S|}}\prod_{i\in S}w_i,\qquad
+ Z_p(1)=\sum_{k\ge1}a_k.
+\end{equation}
+The next section proves finiteness and encloses this infinite sum. On the finite cube, summing $Q$ over nonempty sets gives at most $Z_p(1)$.
+
+\section{Outward enclosure of the infinite normalizer}
+Let $\gamma$ be Euler's constant and write $w_r=e^{-p(1+\gamma)}r^{-p}e^{-pE_r}$. For $r=1$, $E_1=2\ln2-1-\gamma$; for $r\ge2$, $E_r=H_{r-1}+\delta_r-\ln r-\gamma$. Put $T_c(m)=\sum_{k>m}c_k/[2k(2k-1)]$. Here $E_2=\ln2-\gamma$ is a separate exceptional value. For $m\ge1$ in the odd case and $m\ge2$ in the even case, exact telescoping gives
+\begin{align}
+ E_{2m+1}&=H_m-\ln(m+1/2)-\gamma-T_c(m),\label{eq:fei-Eodd}\\
+ E_{2m}&=H_m-\ln m-\gamma-\frac1{2m}+\frac{c_m}{4m}-T_c(m).\label{eq:fei-Eeven}
+\end{align}
+Wallis bounds $1/\sqrt{\pi(m+1/2)}<c_m<1/\sqrt{\pi m}$ and the convex midpoint inequality imply
+\begin{equation}\label{eq:fei-tailc}
+ 0<T_c(m)<\frac1{6\sqrt\pi m^{3/2}},\qquad
+ -\frac1{6\sqrt\pi m^{3/2}}<E_{2m+1}<\frac1{8m^2}.
+\end{equation}
+For the upper bound on odd ranks use $H_m-\ln m-\gamma<1/(2m)$ and $\ln(1+x)\ge x-x^2/2$; positivity of $H_m-\ln(m+1/2)-\gamma$ follows by midpoint comparison of $1/t$ and passage to the limit. The Euler--Maclaurin remainder is greater than $-1/(12m^2)$ after subtracting $1/(2m)$. Hence $E_{2m}>0$ for $m\ge12$ follows from
+$3\sqrt{m/(m+1/2)}>2+\sqrt{\pi/m}$, true at $12$ and strengthened as $m$ increases. The remaining cases are interval-enclosed. Also $E_{2m}<1/(4\sqrt\pi m^{3/2})$.
+
+The accompanying program uses exact rational $H_j,c_m,S(m)$ and 75-digit interval arithmetic on the first $N=4096$ weights. The preceding tails prove the global estimates
+\begin{equation}\label{eq:fei-Ecert}
+ N_-:=\sum_{E_r<0}(-E_r)<0.346595,\qquad
+ \max_{r\ge3}|E_r|=|E_3|<0.039534<0.04.
+\end{equation}
+For example the omitted negative odd-rank sum is at most
+$[(N/2)^{-3/2}+2(N/2)^{-1/2}]/(6\sqrt\pi)$.
+Let $e_j^{(N)}$ be the first $30$ coefficients of the finite product and let
+$\tau=e^{-p(1+\gamma)}e^{p\varepsilon}N^{1-p}/(p-1)$, with $\varepsilon=1/[6\sqrt\pi(N/2)^{3/2}]$. Since $\prod_{r>N}(1+w_rz)$ is coefficientwise bounded by $e^{\tau z}$,
+\begin{equation}\label{eq:fei-coeffmajorant}
+ e_k(w)\le\sum_{j=0}^ke_{k-j}^{(N)}\frac{\tau^j}{j!}\quad(1\le k\le30).
+\end{equation}
+The finite recurrence starts with $e_0=1$ and updates $e_k\gets e_k+w_re_{k-1}$ in decreasing $k$. Every operation is positive.
+
+For the remaining coefficients take $R_k=e^{p(1+\gamma)}k^p/L_p$ and $F(z)=\prod_r(1+w_rz)$. Let $V(R)=\sum_rRw_r/(1+Rw_r)^2$. Cauchy's formula and
+$|F(Re^{i\theta})/F(R)|\le e^{-V(R)(1-\cos\theta)}$ give
+\begin{equation}\label{eq:fei-cauchy}
+ e_k(w)\le \frac{F(R_k)}{R_k^k}e^{-V(R_k)}I_0(V(R_k)).
+\end{equation}
+Expanding $|1+w_rRe^{i\theta}|^2/(1+w_rR)^2=1-2w_rR(1-\cos\theta)/(1+w_rR)^2$ and using $1-u\le e^{-u}$ gives the bound on $|F(Re^{i\theta})/F(R)|$, and $\frac1{2\pi}\int_{-\pi}^{\pi}e^{V\cos\theta}\,d\theta=I_0(V)$ gives \eqref{eq:fei-cauchy}. For $x=k^p/L_p$ the function $r\mapsto\ln(1+xr^{-p})$ is convex and decreasing on $(0,\infty)$, so each term is at most its integral over $[r-\frac12,r+\frac12]$. Integration by parts gives $\int_0^\infty\ln(1+xr^{-p})\,dr=x^{1/p}\pi/\sin(\pi/p)$, and on $(0,\frac12]$ the integrand is at least $\ln x-p\ln r$, whose integral there is $\frac12\ln x+\frac p2(1+\ln2)$. Hence
+\begin{equation}\label{eq:fei-midpoint}
+ \sum_{r\ge1}\ln(1+xr^{-p})
+ <\frac{\pi x^{1/p}}{\sin(\pi/p)}-\frac12\ln x-\frac p2(1+\ln2).
+\end{equation}
+Use $\ln((1+ay)/(1+y))\le\max(0,\ln a)$ and
+$k(H_k-\ln k-\gamma)<1/2$. Since $R_kw_r=xr^{-p}e^{-pE_r}$, the first gives $\ln F(R_k)\le\sum_r\ln(1+xr^{-p})+pN_-$. The definition of $L_p$ gives $x^{1/p}\pi/\sin(\pi/p)=pk$, so the logarithm of $e^{p(kH_k-1)}L_p^{-k}F(R_k)R_k^{-k}$ is at most $pk(H_k-\ln k-\gamma)-p-\frac12\ln x-\frac p2(1+\ln2)+pN_-$. The bound $k(H_k-\ln k-\gamma)<1/2$ then bounds the non-Bessel part of $a_k$ by
+$A k^{-p/2}$, where $A=\sqrt{L_p}\exp[-p(1+(\ln2)/2-N_-)]$.
+For the variance, scaling $y$ by $e^{-pE_r}$ loses at most a factor $e^{-0.04p}$ at ranks $r\ge3$, because $g(y)=y/(1+y)^2$ satisfies $g(cy)\ge\min(c,1/c)\,g(y)$. The function $r\mapsto g(xr^{-p})$ is unimodal with maximum $1/4$, so its sum over $r\ge3$ is at least its integral over $[3,\infty)$ minus $1/4$, and its integral over $[0,3]$ is at most $3/4$. The substitution $y=xr^{-p}$ and the Beta integral $\int_0^\infty y^{-1/p}(1+y)^{-2}\,dy=(\pi/p)/\sin(\pi/p)$ show that the integral over $(0,\infty)$ is $x^{1/p}\pi/(p^2\sin(\pi/p))=k/p$. We obtain
+\begin{equation}\label{eq:fei-variance}
+ V(R_k)\ge e^{-0.04p}(k/p-1)\ge bk,\quad
+ b=e^{-0.04p}(1/p-1/31)>0\quad(k\ge31).
+\end{equation}
+The Bessel bound proved in Section~\ref{sec:fei-mixing}, with $t=2V$, is
+$e^{-V}I_0(V)\le(1+1/(8V)+5/(24V^2))/\sqrt{2\pi V}+e^{-3V/2}/3$.
+Since $V\mapsto e^{-V}I_0(V)$ is decreasing, we may evaluate this bound at $V=bk\ge v_0$, where $v_0=31b$. Thus $a_k\le Ck^{-(1+p)/2}$ for $k\ge31$, where one admissible $C$ is
+\begin{equation}\label{eq:fei-tailconstant}
+ A\left[\frac{1+1/(8v_0)+5/(24v_0^2)}{\sqrt{2\pi b}}+
+ \frac{\sqrt{31}}3e^{-3v_0/2}\right].
+\end{equation}
+Here $\sqrt{k}e^{-3bk/2}$ decreases for $k\ge31$. For $s=(1+p)/2>1$, midpoint convexity gives $\sum_{k\ge31}k^{-s}<(30.5)^{1-s}/(s-1)$. The resulting directed bounds are
+\begin{equation}\label{eq:fei-Zcert}
+ \sum_{k=1}^{30}a_k<0.305599288,\qquad
+ \sum_{k\ge31}a_k<0.4151085,\qquad Z_{1.484}(1)<0.720708<1.
+\end{equation}
+These displayed numbers are rounded upward. The full intervals and the exact algorithm are in the accompanying code. The value $p=1.484$ is not optimized.
+
+\section{Gibbs' inequality and centering}
+Fourier translation gives $P_g(S)=P_f(S\triangle U)$, so
+\begin{equation}\label{eq:fei-center}
+ \mathcal H(g)=\mathcal H(f),\quad I(g)=D(f),\quad
+ \mathbb Eg=\widehat f(U),\quad v:=\Var(g)=1-\widehat f(U)^2.
+\end{equation}
+Using \eqref{eq:fei-weight-identity} and the derivative cost bound, the expected negative log of the reference satisfies
+$\mathbb E_{P_g}[-\log_2Q(S);S\ne\varnothing]\le(2p+\log_2L_p)I(g)$.
+Give the reference empty mass $1-v$, and its nonempty sets mass $vQ(S)/Z_p(1)$. Its total is at most one. Gibbs' inequality still holds for a subprobability reference, either by adding a missing-mass state or normalizing it. Therefore
+\begin{equation}\label{eq:fei-gibbs-main}
+ \mathcal H(f)\le (2p+\log_2L_p)D(f)+h_2(v)+v\log_2Z_p(1).
+\end{equation}
+If $v=0$ there is only one Fourier atom and entropy is zero. Otherwise, for minority probability $q\le1/2$, edge isoperimetry gives $I(g)\ge2q\log_2(1/q)$ and $v=4q(1-q)$. The scalar inequality
+$q\ln(1/q)\ge(1-q)\ln(1/(1-q))$, proved from concavity and its endpoint values, implies $v\log_2(1/v)\le2I(g)-2v$. Also $(1-v)\log_2(1/(1-v))\le v\log_2 e$. Consequently
+\begin{equation}\label{eq:fei-lastscalar}
+ h_2(v)+v\log_2Z_p(1)\le2I(g)+v\log_2(eZ_p(1)/4)\le2I(g).
+\end{equation}
+This proves Theorem~\ref{thm:fei-main}. Applying the same derivative reference to $f$ without centering, with $v=\Var(f)=1$, proves \eqref{eq:fei-ordinary-bal} when $\mathbb Ef=0$. If moreover every influence is at most $1/2$, then $U$ is empty, $g=f$ and $I(f)=D(f)$, which gives \eqref{eq:fei-cb-bound}. For a regular $f$, $v=1$ holds exactly when $\mathbb Ef=0$ and every influence is at most $1/2$. Indeed, write $f$ as an input reversal of an increasing regular $f_0$; then $|\widehat f(\{i\})|=\widehat{f_0}(\{i\})=\alpha_i$. Fixing every coordinate of $f_0$ except $i$ and $j$ leaves an increasing function of two bits, namely a constant, a dictator, an AND or an OR, and in each case the fraction of the four points at which $i$ is pivotal plus the fraction at which $j$ is pivotal is at most one. Averaging gives $\alpha_i+\alpha_j\le1$, so $|U|\le1$. If $U=\{i\}$, then $|\widehat f(U)|=\alpha_i>1/2$ and $v=1-\widehat f(U)^2<1$; if $U$ is empty, then $v=1-(\mathbb Ef)^2$.
+
+\begin{remark}\label{rem:fei-refute}
+The hypothesis on the influences cannot be dropped from \eqref{eq:fei-cb-bound}: for balanced regular $f$ the inequality $\mathcal H(f)\le4.9103D(f)+\log_2Z$ with $0<Z\le0.720827$ fails for a dictator and for the linear threshold function $f(x)=\operatorname{sgn}(5x_1+x_2+\cdots+x_7)$, which is balanced and depends on all seven coordinates.
+\end{remark}
+\begin{proof}[Proof of the claims in Remark~\ref{rem:fei-refute}]
+A dictator has $\mathcal H=0$, $I=1$, $D=0$, and $\log_2Z<0$. In the seven-bit example there are no ties; antipodal symmetry gives balance. It differs from $x_1$ exactly at the two inputs at which all six other bits oppose $x_1$. Their Walsh contributions give coefficient $31/32$ at $\{1\}$, coefficients of absolute value $1/32$ at the other $63$ odd sets, and zero at even sets. Coordinate flips give $\alpha_1=31/32$ and $\alpha_j=1/32$ for $j>1$. Hence every coordinate is essential, $D=7/32$, and
+\begin{equation}\label{eq:fei-witness}
+ \mathcal H=-\frac{961}{1024}\log_2\frac{961}{1024}+\frac{630}{1024}
+ =0.7012057533558846\ldots.
+\end{equation}
+Even the looser reference bound yields right side at most
+$4.9103(7/32)+\log_2(0.720827)=0.6018530812704272\ldots$.
+The gap exceeds $0.09935$. The Lean module proves the actual truth-table transform, flip counts, exact entropy identity and strict failure, using rational and logarithmic inequalities.
+\end{proof}
+The two examples do not bear on the bound $\mathcal H\le4.9103D$ for balanced regular functions without the additive term, which is not proved here.
+
+\section{The sharp unate small-mass inequality}
+This section proves the first assertion of Theorem~\ref{thm:fei-other}. In it, $p$ denotes the minority probability of $f$, not the exponent $371/250$, and $D$ in Case~3 denotes the indicator function defined there.
+\begin{proof}[Proof of the first assertion of Theorem~\ref{thm:fei-other}] If $W=0$ the conclusion is immediate. Constants have minority probability $p=0$ and $W=J=0$; dispose of this case before taking logarithms. If $J=0$, each influence is $0$ or $1$ and the unate function is constant or a signed coordinate, again with $W=0$. Otherwise orient $f$ to be monotone, let $p = \min\{\P(f=1), \P(f=-1)\}$, and recall $W \le J/2$, $W \le 4p(1-p)$, $J = \sum_i \alpha_i(1-\alpha_i) \ge (1-2p)\I(f)$, and $\I(f) \ge 2p\log(1/p)$.
+
+\noindent\(\bullet\) Case 1a ($p \le 1/10$): Then $4p(1-p) \le 0.36 < 1/e$, so monotonicity of $x\log(1/x)$ on $(0, 1/e]$ gives $W\log(1/W) \le 4p(1-p)\log\frac{1}{4p(1-p)}$. This is $\le 4p(1-2p)\log(1/p) \le 2J$ iff $p\log(1/p) \le (1-p)(2 + \log(1-p))$, which holds on $(0, 1/10]$ since LHS $\le 0.1\log 10 < 0.333 < 1.66 < 0.9(2 + \log 0.9) \le$ right-hand side.
+
+\noindent\(\bullet\) Case 1b ($p \in (1/10, 1/4]$): Concavity gives $4p(1-2p) \ge \min(0.32, 0.50) = 0.32$, and $\log(1/p) \ge 2$, so $2J \ge 4p(1-2p)\log(1/p) \ge 0.64 > \frac{\log e}{e} \approx 0.5308 \ge W\log(1/W)$.
+
+\noindent\(\bullet\) Case 2 ($p > 1/4$, $J \ge 1/8$): If $W \ge 1/16$, $W\log(1/W) \le (J/2)\log 16 = 2J$. If $W < 1/16$, $W\log(1/W) < (1/16)\log 16 = 1/4 = 2(1/8) \le 2J$.
+
+\noindent\(\bullet\) Case 3 ($p > 1/4$, $J < 1/8$): On $[1/4, 1/2]$, $\I(f) \ge 2p\log(1/p) \ge 1$. Every $\alpha_i$ satisfies $\alpha_i(1-\alpha_i) \le J < 1/8$, so $\alpha_i < r_- := \frac{1 - 1/\sqrt2}{2} < 0.1465$ or $\alpha_i > 1 - r_-$. The small influences sum to $\sum_{\alpha_i < r_-} \alpha_i \le \frac{J}{1-r_-} < \frac{1/8}{0.8535} < 0.15 < 1 \le \I(f)$, so some coordinate $i_*$ has $\alpha_{i_*} > 1 - r_-$. If this influence equals $1$, monotonicity forces a dictator, already handled. Set $\eta := 1 - \alpha_{i_*} < 0.1465$ and write $f = A + x_{i_*} B$ with $B = d_{i_*} f \in \{0, 1\}$ (by monotonicity), $D = 1 - B = \mathbf 1_E$, $\P(E) = \eta$, and $A \in \{0, \pm 1\}$ with $|A| = D$. Then:
+
+\noindent\(\circ\) $W \le \|A\|_2^2 + \Var(B) = \eta + \eta(1-\eta) = 2\eta - \eta^2 < 2\eta < 0.30 < 1/e$;
+
+\noindent\(\circ\) By the reverse triangle inequality $|A(y) - A(y^{\oplus j})| \ge |D(y) - D(y^{\oplus j})|$, $\sum_T |T|\wh A(T)^2 \ge \sum_T |T|\wh D(T)^2 \ge \frac{\eta}{2}\log(1/\eta)$, while $\sum_j \wh A(\{j\})^2 \le \|A\|_2^2 = \eta$. Thus
+    
+\begin{equation}\label{eq:auto-005}
+J = \left(\sum_T |T|\wh A(T)^2 - \sum_j \wh A(\{j\})^2\right) + \sum_T |T|\wh D(T)^2 + \Var(D) \ge \eta\log(1/\eta) - \eta^2.
+\end{equation}
+
+
+\noindent\(\circ\) Consequently $W\log(1/W) < 2\eta\log(1/(2\eta)) = 2\eta\log(1/\eta) - 2\eta < 2(\eta\log(1/\eta) - \eta^2) \le 2J$. \end{proof}
+
+
+For $\operatorname{AND}_k$, Parseval and its equal nonconstant coefficients give
+\begin{equation}\label{eq:fei-sharpness}
+ W=(2^k-k-1)2^{2-2k},\qquad J=k(2^{k-1}-1)2^{2-2k}.
+\end{equation}
+Their ratio $W\log_2(1/W)/J$ tends to $2$. This proves optimality and completes the small-mass part of Theorem~\ref{thm:fei-other}.
+
+\section{Granularity and parity decision trees}
+A function has granularity at most integer $g\ge0$ when $2^g\widehat f(S)$ is integral for every $S$. Character multiplication preserves this property. We use the following general Boolean empty-atom estimate from the entropy--influence framework~\cite{Shmalo}:
+\begin{equation}\label{eq:fei-empty-atom}
+ \widehat h(\varnothing)^2\log_2\frac1{\widehat h(\varnothing)^2}
+ \le \kappa\bigl(I(h)-\Var(h)\bigr),\qquad
+ \kappa=\sqrt{\frac2{1-\ln2}}<4.
+\end{equation}
+For completeness, let $x=|\mathbb Eh|$ and $a_0=1-\ln2$. Edge isoperimetry gives
+\begin{equation}\label{eq:fei-empty-proof}
+ I(h)-\Var(h)\ge\frac{1-x}{\ln2}[-\ln(1-x)-x\ln2]
+ \ge\frac{x(1-x)}{\ln2}(a_0+x/2).
+\end{equation}
+The power series of $-\ln(1-x)$ proves the second inequality. Moreover $-x\ln x\le\sqrt{x}(1-x)$, as the substitution $x=e^{-2t}$ reduces this to $t\le\sinh t$. Division bounds the ratio of the left side of \eqref{eq:fei-empty-atom} to the deficit by $2\sqrt{x}/(a_0+x/2)\le\sqrt{2/a_0}$, using AM--GM. Endpoints have zero empty-atom entropy. Edge isoperimetry itself follows by entropy tensorization of the minority indicator: its entropy is $q\ln(1/q)$ and each pivotal coordinate fiber contributes $(\ln2)/2$. Tensorization is the finite product entropy inequality, proved by the conditional entropy identity and convexity.
+\begin{lemma}[Granularity]\label{lem:fei-granularity}
+For a Boolean function of granularity at most $g$, $\mathcal H(f)\le2gD(f)$.
+\end{lemma}
+\begin{proof}
+Choose $h=\chi_Uf$ with $I(h)=D(f)$. At $g=0$, Parseval leaves one integral Fourier coefficient, of absolute value one. At $g=1$, either there is again one coefficient of absolute value one or exactly four coefficients of absolute value $1/2$. In the latter case $\mathcal H=2$. Expanding $h^2=1$ shows that the xor of their four distinct supports is empty: otherwise a pairwise symmetric difference would appear exactly once among unordered pairs, with nonzero coefficient in $h^2$. Every active coordinate occurs at least twice among the supports, and four distinct supports require at least two active coordinates. Thus the total support size is at least four, and $I(h)\ge1$.
+For $g\ge2$, each nonzero squared Fourier coefficient is at least $4^{-g}$. The nonempty-set entropy is at most $2g\Var(h)$. Applying \eqref{eq:fei-empty-atom} and $\kappa<4\le2g$ gives total entropy at most $2gI(h)=2gD(f)$.
+\end{proof}
+For a parity tree first prune every query constant on its current affine domain and delete unreachable branches. A path of length at most $d$ has indicator equal to a product of at most $d$ factors $(1\pm\chi_A)/2$. Summing the indicators of positive leaves in $f=2\mathbf1_{f=1}-1$ makes all Fourier coefficients multiples of $2^{-(d-1)}$. Lemma~\ref{lem:fei-granularity} proves the depth bound. At $d=1$ the function is a character or constant. The depth-two function $\operatorname{AND}_2$ has $\mathcal H=2$, $D=1$ and attains equality.
+
+\section{Boolean combinations}\label{sec:fei-mixing}
+\subsection{The Legendre--Bessel comparison}
+For every integer $r \ge 1$ and real $t \ge 0$,
+
+\begin{equation}\label{eq:auto-006}
+e^{-t/r}\, g_{r-1}(e^{-t/r}) \le e^{-t/(2r)}\, e^{-t/2} I_0(t/2) \le e^{-t/2} I_0(t/2).
+\end{equation}
+
+
+Proof. Put $M = r - 1 \ge 0$ and $u = t/r \ge 0$. Rewriting $\cos^2\phi + e^{-2u}\sin^2\phi = e^{-u}(\cosh u + \sinh u \cos(2\phi))$ and setting $\theta = 2\phi$ yields Laplace's integral for the Legendre function $P_{M/2}(\cosh u)$:
+
+\begin{equation}\label{eq:auto-007}
+e^{-u} g_M(e^{-u}) = e^{-u/2} e^{-(M+1)u/2} \cdot \frac{1}{\pi}\int_0^\pi (\cosh u + \sinh u \cos\theta)^{M/2}\, d\theta = e^{-t/(2r)} e^{-t/2} P_{M/2}(\cosh u).
+\end{equation}
+
+By the Mehler--Dirichlet integral~\cite{DLMF} and Poisson's integral for $I_0$,
+
+\begin{equation}\label{eq:auto-008}
+P_{M/2}(\cosh u) = \frac{2}{\pi}\int_0^u \frac{\cosh\bigl(\frac{r}{2} w\bigr)}{\sqrt{2(\cosh u - \cosh w)}}\, dw, \qquad I_0\left(\frac{r}{2} u\right) = \frac{2}{\pi}\int_0^u \frac{\cosh\bigl(\frac{r}{2} w\bigr)}{\sqrt{u^2 - w^2}}\, dw.
+\end{equation}
+
+Since $2(\cosh u - \cosh w) = \sum_{n \ge 1} \frac{2(u^{2n} - w^{2n})}{(2n)!} \ge u^2 - w^2$ for all $0 \le w \le u$ and $\cosh(\frac{r}{2}w) > 0$, we obtain $P_{M/2}(\cosh u) \le I_0(r u / 2) = I_0(t/2)$ for every value of the integration variable. \(\square\)
+
+
+\begin{lemma}[Integer mixing]\label{lem:fei-mix}
+Let $b(t)=e^{-t/2}I_0(t/2)$ and
+\begin{equation}\label{eq:fei-mixdef}
+ \mathcal L(m)=\int_0^\infty\frac{\min(1,mb(t))-e^{-t}}t\,dt.
+\end{equation}
+For every positive integer $m$, $\mathcal L(m)-2\ln m\le1.568956$.
+\end{lemma}
+\begin{proof}
+The identity $b(t)=\pi^{-1}\int_0^1 e^{-tu}/\sqrt{u(1-u)}\,du$ follows from the defining integral of $I_0$. On $0\le u\le3/4$,
+\begin{equation}\label{eq:fei-polynomial}
+ (1+u/2+10u^2/9)^2(1-u)-1
+ =u^2(3/4-u)(53/27+65u/81+100u^2/81)\ge0.
+\end{equation}
+Extending the polynomial integrals to infinity and bounding the remaining third of the arcsine measure gives
+\begin{equation}\label{eq:fei-bessel-bound}
+ b(t)\le\frac1{\sqrt{\pi t}}\left(1+\frac1{4t}+\frac5{6t^2}\right)+\frac13e^{-3t/4}.
+\end{equation}
+For $m=1$, Tonelli and Frullani's identity yield $\mathcal L(1)=2\ln2$. For $m\ge3$ split at $T=(23/20)m^2/\pi$, using $\min(1,mb(t))\le1$ below $T$ and $\le mb(t)$ above. Integration gives
+\begin{equation}\label{eq:fei-mixupper}
+ \mathcal L(m)-2\ln m\le \ln T+\gamma-2\ln m+
+ \frac m{\sqrt\pi}\left(\frac2{\sqrt T}+\frac1{6T^{3/2}}+\frac1{3T^{5/2}}\right)
+ +\frac m3\frac{e^{-3T/4}}{3T/4}.
+\end{equation}
+After substituting $T$, this is a constant plus positive decreasing functions $m^{-2}$, $m^{-4}$ and $e^{-cm^2}/m$. At $m=3$ its outward interval upper bound is $1.547274$.
+
+For $m=2$, if $t_0$ solves $2b(t_0)=1$, the exact integral becomes
+$\ln t_0+\gamma-2\ln2+2\int_{t_0}^\infty b(t)/t\,dt$. The program uses the rational $a=1.75368409416689$ and replaces $t_0$ by $a$. This still gives an upper bound: the function $\ln a+2\int_a^\infty b(t)/t\,dt$ has its global minimum at $t_0$. On $[a,50]$, 2000 trapezoids give an upper bound because $b(t)/t$ is completely monotone and hence convex. Each Bessel series has 80 positive terms with a geometric tail enclosure. Beyond $50$, integrate \eqref{eq:fei-bessel-bound}, using $E_1(x)\le e^{-x}/x$. The outward bound is less than $1.568912<1.568956$.
+
+The value at $m=2$ is $1.568873462488966\ldots$.
+\end{proof}
+
+\subsection{The reference framework and the final constants}
+Here is the complete reference construction for Theorem~\ref{thm:fei-B}; it refines the level-reference method of~\cite{Shmalo}. Give each component $h_\ell$ its monotone desirability order, with rank $r_\ell(i)$ and predecessor set $V_i^\ell$ for coordinate $i$. Orientations may differ between components.
+
+Partition the pivotal support of $d_if$ according to the first component $h_\ell$ changing on that edge. This writes $d_if=\sum_{\ell=1}^m d_{i,\ell}$ with disjoint signed pieces, each supported on a subset of the pivotal support of $h_\ell$. Such a subset retains its antichain property on every predecessor fiber. Omit pieces of zero squared mass. If $\alpha_{i,\ell}=\mathbb E d_{i,\ell}^2$ and $\alpha_i=\sum_\ell\alpha_{i,\ell}$, weighted Cauchy--Schwarz gives
+\begin{equation}\label{eq:fei-piece-domination}
+ \nu_i(T)=\frac{|\sum_\ell\widehat d_{i,\ell}(T)|^2}{\alpha_i}
+ \le\sum_\ell\frac{\widehat d_{i,\ell}(T)^2}{\alpha_{i,\ell}}
+ =\sum_\ell\nu_{i,\ell}(T).
+\end{equation}
+Set $z_i(T)=\max_\ell (|T\cap V_i^\ell|+1)/r_\ell(i)$ and $G_i(T)=-\ln z_i(T)$. Each ratio lies in $(0,1]$. Lemma~\ref{lem:fei-noise} and the Legendre--Bessel comparison imply, for every piece,
+$\mathbb E_{\nu_{i,\ell}}e^{-t(|T\cap V_i^\ell|+1)/r_\ell(i)}\le b(t)$.
+Using \eqref{eq:fei-piece-domination}, $z_i$ at least each such ratio, and total probability one, gives $\mathbb E_{\nu_i}e^{-tz_i}\le\min(1,mb(t))$. Integrate Frullani's identity to obtain
+\begin{equation}\label{eq:fei-mixed-cost}
+ \mathbb E_{\nu_i}G_i\le\mathcal L(m).
+\end{equation}
+All integrands after subtracting $e^{-t}$ are nonnegative, since $z_i\le1$, so Tonelli justifies the exchange.
+
+For $a=6/5$, define $\theta_k(i)=\max_\ell\min(1,(k/r_\ell(i))^a)$. As each rank order is a permutation, integral comparison gives
+$\sum_i\theta_k(i)\le ma k/(a-1)=6mk$.
+For a Fourier set $S$ of size $k$ containing $i$, each predecessor count is at most $k-1$. Thus
+$\ln(1/\theta_k(i))\le aG_i(S\setminus\{i\})$.
+Averaging by the derivative identity and \eqref{eq:fei-mixed-cost} bounds the total expected rank cost by $a\mathcal L(m)I(f)$.
+
+For ordinary influence set $s_0=6m$. For centered influence let $U=\{i:\Inf_i(f)>1/2\}$, which minimizes $I(\chi_Uf)$, and use $g=\chi_Uf$, $b_0=|U|$, replace $\theta_k(i)$ by $1$ on $U$, and set $s_0=b_0+6m$. Derivatives with $i\notin U$ are fixed character multiples of the same pieces and have the same antichain supports. Coordinates in $U$ incur zero rank cost. In either case the relevant weights $\widetilde\theta_k$ satisfy $\sum_i\widetilde\theta_k(i)\le s_0k$ and the expected rank cost is at most $a\mathcal L(m)I(g)$, with $g=f$ in the ordinary case.
+
+For a parameter $0<\rho<1$ give each nonempty $S$, $|S|=k$, the unnormalized reference
+\begin{equation}\label{eq:fei-combination-reference}
+ R(S)=\left(\frac{\rho}{e s_0}\right)^k\prod_{i\in S}\widetilde\theta_k(i).
+\end{equation}
+The elementary-symmetric bound retains its factorial and gives
+$\sum_{|S|=k}R(S)\le k^ke^{-k}\rho^k/k!$.
+Let $Z(\rho)$ be the sum of these latter bounds. With empty reference mass $1-v$ and nonempty mass $vR/Z$, Gibbs' inequality proves
+\begin{equation}\label{eq:fei-combination-gibbs}
+ \mathcal H(g)\le h_2(v)+v\log_2Z(\rho)+
+ \frac{1+\ln s_0+\ln(1/\rho)+a\mathcal L(m)}{\ln2}I(g).
+\end{equation}
+At $Z(\rho)=4/e$, the scalar argument in \eqref{eq:fei-lastscalar} absorbs the first two terms into $2I(g)$. At $v=1$ choose $Z(\rho)=1$ instead, with no such term. These choices are evaluated next.
+
+Finally, $\Inf_i(f)>1/2$ for $i\in U$ by the choice of $U$, and $\Inf_i(f)\le\sum_\ell\Inf_i(h_\ell)$. For unate $h_\ell$, Parseval gives $\sum_i\Inf_i(h_\ell)^2\le1$. Therefore if $b_0>0$,
+$b_0/4<\sum_{i\in U}(\sum_\ell\Inf_i(h_\ell))^2\le m^2$,
+so $b_0\le4m^2-1$; this also holds when $b_0=0$.
+
+The exact tree generating identity and threshold are
+\begin{equation}\label{eq:fei-tree}
+ \sum_{k\ge1}\frac{k^ke^{-k}}{k!}\rho^k=\frac{T(\rho/e)}{1-T(\rho/e)},\quad
+ Te^{-T}=\rho/e,\quad T=\frac4{4+e}.
+\end{equation}
+The resulting entropy cost is
+\begin{equation}\label{eq:fei-ctree}
+ C_{\rm tree}=\log_2(4+e)-\frac{e}{4+e}\log_2e
+ =2.1643639452\ldots.
+\end{equation}
+Differentiating $T(z)=ze^{T(z)}$ and applying Lagrange inversion gives the series in \eqref{eq:fei-tree}. Its positive terms make $Z(\rho)$ strictly increasing. Solving $T/(1-T)=4/e$ gives $\rho=(4/(4+e))\exp(e/(4+e))$ and $2+\log_2(1/\rho)=C_{\rm tree}$. Thus \eqref{eq:fei-combination-gibbs} gives
+\begin{align}
+ \mathcal H(f)&\le\left[C_{\rm tree}+\frac{1+\ln(6m)+a\mathcal L(m)}{\ln2}\right]I(f),\label{eq:fei-framework-I}\\
+ \mathcal H(f)&\le\left[C_{\rm tree}+\frac{1+\ln(b_0+6m)+a\mathcal L(m)}{\ln2}\right]D(f).\label{eq:fei-framework-D}
+\end{align}
+For balanced $f$, $v=1$, $Z=1$ gives $T=1/2$, $\rho=\sqrt e/2$, and replacement cost $1-\tfrac12\log_2e$. Balance cannot be transferred through the centering mask.
+
+For integers $m\ge2$, $b_0+6m\le(27/4)m^2$: subtracting $4m^2-1+6m$ gives $(11m^2-24m+4)/4$, zero at $m=2$ and increasing thereafter. Using Lemma~\ref{lem:fei-mix} in \eqref{eq:fei-framework-I}--\eqref{eq:fei-framework-D} gives
+\begin{align}
+ C_I&=C_{\rm tree}+\frac{1+\ln6+(6/5)(1.568956)}{\ln2}
+ =8.908251535557974\ldots<8.9083,\label{eq:fei-CI}\\
+ C_D&=C_{\rm tree}+\frac{1+\ln(27/4)+(6/5)(1.568956)}{\ln2}
+ =9.078176537000286\ldots<9.0782.\label{eq:fei-CD}
+\end{align}
+The log-$m$ coefficients are $1+2a=17/5$ and $2+2a=22/5$. The balanced coefficient is $7.022540069853219\ldots<7.0226$. At $m=1$, Theorems~\ref{thm:fei-main} and~\ref{thm:fei-balanced} suffice: a Boolean function of one Boolean output is a constant or that output up to sign. This proves Theorem~\ref{thm:fei-B}, from the reference construction above.
+
+\section{Formal and computational checks}\label{sec:checks}
+The companion Lean sources are pinned to Lean 4.33.1 and Mathlib commit \nolinkurl{0df444a360eaa60ab8c11dca51a86af692955474}. They contain 57 explicitly declared theorems: 52 public and 5 private. Seventeen are in the combinatorial module and forty in the certificate and counterexample module. Every named theorem has an axiom report, and both modules pass \texttt{leanchecker -v}. The permitted dependencies are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no custom axiom, proof hole, or native evaluation shortcut is used.
+
+The formal theorems cover pivotal antichains, the Bessel polynomial identity, granularity-one support combinatorics, the central-binomial recurrence and rational harmonic increments, integer gate-normalizer algebra, the actual seven-bit Walsh table and flip counts, both examples of Remark~\ref{rem:fei-refute}, and the fact used in Theorem~\ref{thm:fei-balanced} that $U$ is empty when every influence is at most $1/2$. They do not formalize the identification of the harmonic integral with its limiting constant, the infinite normalizer, the full small-mass or granularity argument, or Theorem~\ref{thm:fei-B}. In particular a theorem comparing the rational number $720708/10^6$ with one does not identify it with the analytic normalizer.
+
+The Python checks have three distinct roles. Exact rational arithmetic verifies identities. Finite floating tests cover 7,773 nonempty antichains in dimensions one through five, at fifteen noise values and every conditioning point, together with additional larger-dimensional tests; they do not prove the universal weighted LYM theorem. Outward intervals certify the infinite normalizer and the integer mixing bounds with the analytic tails above. Run logs are written to \texttt{audit/} and \texttt{lean/}, and the README gives the commands that reproduce them.
+
+
+\section*{Acknowledgements and funding}
+This paper builds on the work of the mathematicians cited in the introduction, in particular Yehuda and Yehudayoff~\cite{YY}, and on the author's earlier paper~\cite{Shmalo}. Research, literature verification and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFrameworkRepo}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The Lean sources, the exact-arithmetic and interval scripts, and their logs are in the repository \url{https://github.com/yspennstate/fourier-entropy-regular-boolean-functions}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The question is the conjecture of Friedgut and Kalai~\cite{FK}, and the argument follows the pivotal-antichain and spectral reference method of the author's earlier paper~\cite{Shmalo}. Lemma~\ref{lem:fei-noise} rests on the weighted LYM inequality of Yehuda and Yehudayoff~\cite{YY}. The balance step uses the edge-isoperimetric inequality of Harper~\cite{Harper64} and Hart~\cite{Hart}. Those results are theirs. The new parts are Lemma~\ref{lem:fei-harmonic}, the normalizer bound, Theorems~\ref{thm:fei-balanced} and~\ref{thm:fei-other}, and the integer mixing estimate and reference construction of Section~\ref{sec:fei-mixing}. The human author chose the problem, set the research agenda and directed all prompts, task specifications and goals of a multi-agent campaign in November and December 2026, and treated every AI output as an unverified draft until it was checked as described below. A Google Gemini session drafted the proofs, their initial checks and the 17-theorem Lean module. OpenAI Codex sessions refereed that draft, repaired that module for Lean~4.33.1, wrote the 40-theorem module, and wrote the exact-arithmetic and interval scripts. A coordinating session assembled the draft. Two further Anthropic Claude Opus~5.5 sessions, each consulting Claude Fable~5.2 as a reviewer, rewrote the text and checked it. They re-derived by hand Lemmas~\ref{lem:fei-noise}, \ref{lem:fei-harmonic} and~\ref{lem:fei-granularity}, the pivotal antichain argument, the proof of Theorem~\ref{thm:fei-other}, the balance step, the tail bounds for the normalizer, and the reference construction and integer mixing estimate of Section~\ref{sec:fei-mixing}. They also compared every constant stated in the text with the logs of the accompanying scripts, and checked the bibliographic data of each reference. A third Claude Opus~5.5 session, also consulting Claude Fable~5.2, refereed the text independently. A fourth Claude Opus~5.5 session, started without access to the others, refereed the text and then the revision that answered its report; it rechecked the characterization of the case $v=1$ on all 44,315 regular functions with at most seven variables. The 57 Lean~4.33.1 theorems were replayed with \texttt{leanchecker} and depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; they cover the finite statements listed in Section~\ref{sec:checks}, and the analytic inequalities are proved in the text.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{ACKSdW} S. Arunachalam, S. Chakraborty, M. Kouck\'y, N. Saurabh and R. de Wolf, Improved bounds on Fourier entropy and min-entropy, \emph{ACM Trans. Comput. Theory} \textbf{13} (2021), no.~4, 1--40. \url{https://doi.org/10.1145/3470860}
+\bibitem{CKKLS} S. Chakraborty, S. Karmalkar, S. Kundu, S. V. Lokam and N. Saurabh, Fourier entropy-influence conjecture for random linear threshold functions, in \emph{LATIN 2018}, Lecture Notes in Comput. Sci., Springer, 2018, 275--289. \url{https://doi.org/10.1007/978-3-319-77404-6_21}
+\bibitem{CKLS} S. Chakraborty, R. Kulkarni, S. V. Lokam and N. Saurabh, Upper bounds on Fourier entropy, \emph{Theoret. Comput. Sci.} \textbf{654} (2016), 92--112. \url{https://doi.org/10.1016/j.tcs.2016.05.006}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Section 14.12, \url{https://dlmf.nist.gov/14.12}, accessed December 2026.
+\bibitem{FK} E. Friedgut and G. Kalai, Every monotone graph property has a sharp threshold, \emph{Proc. Amer. Math. Soc.} \textbf{124} (1996), 2993--3002. \url{https://doi.org/10.1090/S0002-9939-96-03732-X}
+\bibitem{GMP} M. J. Gonz\'alez, P. MacManus and M. C. Pereyra, Further evidence towards the Fourier entropy-influence conjecture, preprint, arXiv:2606.00246 (2026).
+\bibitem{Han} X. Han, A new bound for the Fourier-entropy-influence conjecture, \emph{Combinatorica} \textbf{45} (2025), no.~1, Paper No.~4. \url{https://doi.org/10.1007/s00493-024-00133-z}
+\bibitem{Harper64} L. H. Harper, Optimal assignments of numbers to vertices, \emph{J. Soc. Indust. Appl. Math.} \textbf{12} (1964), 131--135. \url{https://doi.org/10.1137/0112012}
+\bibitem{Hart} S. Hart, A note on the edges of the $n$-cube, \emph{Discrete Math.} \textbf{14} (1976), 157--163. \url{https://doi.org/10.1016/0012-365X(76)90058-3}
+\bibitem{KKLMS} E. Kelman, G. Kindler, N. Lifshitz, D. Minzer and M. Safra, Towards a proof of the Fourier-entropy conjecture?, \emph{Geom. Funct. Anal.} \textbf{30} (2020), 1097--1138; also in \emph{Proc. 61st IEEE FOCS}, 2020, 247--258. \url{https://doi.org/10.1007/s00039-020-00544-2}
+\bibitem{KMS} N. Keller, E. Mossel and T. Schlank, A note on the entropy/influence conjecture, \emph{Discrete Math.} \textbf{312} (2012), no.~22, 3364--3372; arXiv:1105.2651. \url{https://doi.org/10.1016/j.disc.2012.07.031}
+\bibitem{OT} R. O'Donnell and L.-Y. Tan, A composition theorem for the Fourier entropy-influence conjecture, in \emph{ICALP 2013}, Lecture Notes in Comput. Sci., Springer, 2013, 780--791. \url{https://doi.org/10.1007/978-3-642-39206-1_66}
+\bibitem{OWZ} R. O'Donnell, J. Wright and Y. Zhou, The Fourier entropy--influence conjecture for certain classes of Boolean functions, in \emph{ICALP 2011}, Lecture Notes in Comput. Sci., Springer, 2011, 330--341. \url{https://doi.org/10.1007/978-3-642-22006-7_28}
+\bibitem{PS} M. Paraashar and N. Saurabh, Fourier entropy bounds via approximations, preprint, arXiv:2611.06451 (2026).
+\bibitem{Shalev} G. Shalev, On the Fourier entropy influence conjecture for extremal classes, arXiv:1806.03646 (2018).
+\bibitem{Shmalo} Y. Shmalo, Fourier entropy of threshold functions and their compositions, preprint, arXiv:2610.16069 (2026); version of 22 November 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24440330}.
+\bibitem{WWW} A. Wan, J. Wright and C. Wu, Decision trees, protocols and the entropy-influence conjecture, in \emph{Proceedings of the 5th Conference on Innovations in Theoretical Computer Science}, ACM, 2014, 67--80. \url{https://doi.org/10.1145/2554797.2554806}
+\bibitem{YY} G. Yehuda and A. Yehudayoff, A LYM inequality for product measures, \emph{Discrete Math.} \textbf{349} (2026), no.~3, 114779; arXiv:2509.01160. \url{https://doi.org/10.1016/j.disc.2025.114779}
+\bibitem{MathBrainRepo} Y. Shmalo, Math Brain public repository, commit 44fc2652c52c, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c} (2026).
+\bibitem{MathBrainPaper} Y. Shmalo, Math Brain: persistent shared memory and verification for mathematical research, \url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c/papers/math-brain-2026-10-24} (2026).
+\bibitem{BrainFrameworkRepo} Y. Shmalo, Brain Framework public repository, commit 8836660793f3, \url{https://github.com/yspennstate/brain-framework-public/tree/8836660793f3} (2026).
+\end{thebibliography}
+\end{document}
