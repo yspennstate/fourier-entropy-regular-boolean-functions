@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+[Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · DOI [10.5281/zenodo.24880465](https://doi.org/10.5281/zenodo.24880465)
 
 For a regular Boolean function $f$ (a class that contains every linear threshold function) the paper proves
 
